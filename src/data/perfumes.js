@@ -1,1 +1,20 @@
-[{"id":1,"marca":"Azzaro","nombre":"The Most Wanted Forever","concentracion":"Parfum","precioPerfume":"","mlPerfume":100,"precioDecant":16000,"mlDecant":5,"estacion":"invierno","caracteristica":"Dulce y amaderada","imagen":""},{"id":2,"marca":"Lattafa","nombre":"Asad Bourbon","concentracion":"EDP","precioPerfume":52000,"mlPerfume":100,"precioDecant":5000,"mlDecant":5,"estacion":"invierno","caracteristica":"Dulce, especiada y amaderada","imagen":""},{"id":3,"marca":"Lataffa","nombre":"The Kingdom","concentracion":"EDP","precioPerfume":53000,"mlPerfume":100,"precioDecant":5000,"mlDecant":5,"estacion":"invierno","caracteristica":"Dulce, especiada y amaderada","imagen":""}]
+import perfumesJson from './perfumes.json'
+
+const normalize = (value) =>
+  String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
+export const imageSlug = (perfume) => `${normalize(perfume.marca)}-${normalize(perfume.nombre)}`
+
+// Images are served from /public using the pattern: marca-nombreperfume.<ext>
+// Example: "Afnan" + "9PM" => /afnan-9pm.jpg
+export const resolvePerfumeImage = (perfume) => `/${imageSlug(perfume)}.jpg`
+
+export const perfumes = perfumesJson.map((perfume) => ({
+  ...perfume,
+  imagen: resolvePerfumeImage(perfume),
+}))

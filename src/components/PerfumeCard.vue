@@ -22,6 +22,7 @@ const props = defineProps({
 })
 
 const { el, visible } = useScrollReveal()
+const imageError = ref(false)
 
 const seasonLabel = { invierno: 'Invierno', verano: 'Verano' }
 const seasonPath = {
@@ -30,7 +31,7 @@ const seasonPath = {
 }[props.perfume.estacion] || ''
 
 const tienePerfume = props.perfume.precioPerfume != null
-const tieneDecant = props.perfume.precioDecant != null
+const tieneDecant = props.perfume.precioDecant != null && props.perfume.precioDecant != 0
 
 const seleccion = ref(tieneDecant ? 'decant' : 'perfume')
 
@@ -67,8 +68,16 @@ const formatoPrecio = (n) => '$' + n.toLocaleString('es-AR')
         Mujer
       </div>
 
-      <div class="w-full max-w-[170px] mx-auto mb-5 mt-5 rounded-[8px] shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
-        <img :src="perfume.imagen" :alt="perfume.nombre" class="w-full h-auto block rounded-[8px]" loading="lazy" />
+      <div class="w-full max-w-[170px] mx-auto mb-5 mt-5 rounded-[8px] shadow-[0_20px_40px_rgba(0,0,0,0.5)] bg-bg/40 min-h-[170px] flex items-center justify-center overflow-hidden">
+        <img
+          v-if="perfume.imagen && !imageError"
+          :src="perfume.imagen"
+          :alt="perfume.nombre"
+          class="w-full h-auto block rounded-[8px]"
+          loading="lazy"
+          @error="imageError = true"
+        />
+        <span v-else class="text-[10px] tracking-[0.2em] uppercase text-muted/70 px-4">Sin imagen</span>
       </div>
 
       <p class="text-[10px] font-medium tracking-[0.25em] uppercase text-accent mb-1">
